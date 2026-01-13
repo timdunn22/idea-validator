@@ -1,0 +1,80 @@
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='IdeaValidator'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-13 20:07:23.636142', '2026-01-13 20:07:23.636145') RETURNING "key" /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='IdeaValidator'*/[0m
+Migrating to CreateUsers (20260113200533)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "email" varchar, "password_digest" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113200533') RETURNING "version" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+Migrating to CreateQuestions (20260113200552)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "questions" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "text" text, "category" varchar, "weight" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113200552') RETURNING "version" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+Migrating to CreateIdeas (20260113200644)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "ideas" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "description" text, "user_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_e4e812f218"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='IdeaValidator'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_ideas_on_user_id" ON "ideas" ("user_id") /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113200644') RETURNING "version" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+Migrating to CreateResponses (20260113200651)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "responses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "idea_id" integer NOT NULL, "question_id" integer NOT NULL, "score" integer, "notes" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_420ee8ede7"
+FOREIGN KEY ("idea_id")
+  REFERENCES "ideas" ("id")
+, CONSTRAINT "fk_rails_325af149a3"
+FOREIGN KEY ("question_id")
+  REFERENCES "questions" ("id")
+) /*application='IdeaValidator'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_idea_id" ON "responses" ("idea_id") /*application='IdeaValidator'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_question_id" ON "responses" ("question_id") /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260113200651') RETURNING "version" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='IdeaValidator'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.2ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How large is the total addressable market (TAM) for this idea?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.4ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How large is the total addressable market (TAM) for this idea?', 'market', 3, '2026-01-13 20:08:09.491953', '2026-01-13 20:08:09.491953') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'Is the market growing, stable, or shrinking?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.8ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('Is the market growing, stable, or shrinking?', 'market', 2, '2026-01-13 20:08:09.501551', '2026-01-13 20:08:09.501551') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.0ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How good is the timing for this idea entering the market?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.8ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How good is the timing for this idea entering the market?', 'market', 2, '2026-01-13 20:08:09.504387', '2026-01-13 20:08:09.504387') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How severe is the problem you''re solving?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.7ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How severe is the problem you''re solving?', 'problem', 3, '2026-01-13 20:08:09.507062', '2026-01-13 20:08:09.507062') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How frequently do people experience this problem?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.8ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How frequently do people experience this problem?', 'problem', 2, '2026-01-13 20:08:09.509774', '2026-01-13 20:08:09.509774') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.0ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How do current alternatives fail to solve this problem?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.9ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How do current alternatives fail to solve this problem?', 'problem', 2, '2026-01-13 20:08:09.512509', '2026-01-13 20:08:09.512509') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.0ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How technically feasible is your solution?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.7ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How technically feasible is your solution?', 'solution', 3, '2026-01-13 20:08:09.515255', '2026-01-13 20:08:09.515255') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.0ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How differentiated is your solution from competitors?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (1.1ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How differentiated is your solution from competitors?', 'solution', 2, '2026-01-13 20:08:09.517870', '2026-01-13 20:08:09.517870') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How defensible is your solution (IP, network effects, etc.)?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.6ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How defensible is your solution (IP, network effects, etc.)?', 'solution', 2, '2026-01-13 20:08:09.520886', '2026-01-13 20:08:09.520886') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Load (0.0ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."text" = 'How clear and scalable is the revenue model?' LIMIT 1 /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Create (0.5ms)[0m  [1m[32mINSERT INTO "questions" ("text", "category", "weight", "created_at", "updated_at") VALUES ('How clear and scalable is the revenue model?', 'business', 3, '2026-01-13 20:08:09.523042', '2026-01-13 20:08:09.523042') RETURNING "id" /*application='IdeaValidator'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='IdeaValidator'*/[0m
+  [1m[36mQuestion Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions" /*application='IdeaValidator'*/[0m

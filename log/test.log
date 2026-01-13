@@ -1,0 +1,771 @@
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "ideas"[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "ideas" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "title" varchar, "updated_at" datetime(6) NOT NULL, "user_id" integer NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_ideas_on_user_id" ON "ideas" ("user_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "questions"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "questions" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "category" varchar, "created_at" datetime(6) NOT NULL, "text" text, "updated_at" datetime(6) NOT NULL, "weight" integer)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "responses"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "responses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "idea_id" integer NOT NULL, "notes" text, "question_id" integer NOT NULL, "score" integer, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_idea_id" ON "responses" ("idea_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_question_id" ON "responses" ("question_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "users"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "email" varchar, "password_digest" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aideas" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "title" varchar, "updated_at" datetime(6) NOT NULL, "user_id" integer NOT NULL)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aideas_on_user_id" ON "aideas" ("user_id")[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aideas" ("id","created_at","description","title","updated_at","user_id")
+                     SELECT "id","created_at","description","title","updated_at","user_id" FROM "ideas"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "ideas"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TABLE "ideas" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "title" varchar, "updated_at" datetime(6) NOT NULL, "user_id" integer NOT NULL, CONSTRAINT "fk_rails_e4e812f218"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_ideas_on_user_id" ON "ideas" ("user_id")[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "ideas" ("id","created_at","description","title","updated_at","user_id")
+                     SELECT "id","created_at","description","title","updated_at","user_id" FROM "aideas"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE "aideas"[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aresponses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "idea_id" integer NOT NULL, "notes" text, "question_id" integer NOT NULL, "score" integer, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aresponses_on_question_id" ON "aresponses" ("question_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aresponses_on_idea_id" ON "aresponses" ("idea_id")[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aresponses" ("id","created_at","idea_id","notes","question_id","score","updated_at")
+                     SELECT "id","created_at","idea_id","notes","question_id","score","updated_at" FROM "responses"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "responses"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TABLE "responses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "idea_id" integer NOT NULL, "notes" text, "question_id" integer NOT NULL, "score" integer, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_420ee8ede7"
+FOREIGN KEY ("idea_id")
+  REFERENCES "ideas" ("id")
+)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_idea_id" ON "responses" ("idea_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_question_id" ON "responses" ("question_id")[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("id","created_at","idea_id","notes","question_id","score","updated_at")
+                     SELECT "id","created_at","idea_id","notes","question_id","score","updated_at" FROM "aresponses"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE "aresponses"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aresponses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "idea_id" integer NOT NULL, "notes" text, "question_id" integer NOT NULL, "score" integer, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aresponses_on_question_id" ON "aresponses" ("question_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aresponses_on_idea_id" ON "aresponses" ("idea_id")[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aresponses" ("id","created_at","idea_id","notes","question_id","score","updated_at")
+                     SELECT "id","created_at","idea_id","notes","question_id","score","updated_at" FROM "responses"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE "responses"[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE TABLE "responses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "idea_id" integer NOT NULL, "notes" text, "question_id" integer NOT NULL, "score" integer, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_420ee8ede7"
+FOREIGN KEY ("idea_id")
+  REFERENCES "ideas" ("id")
+, CONSTRAINT "fk_rails_325af149a3"
+FOREIGN KEY ("question_id")
+  REFERENCES "questions" ("id")
+)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_idea_id" ON "responses" ("idea_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_responses_on_question_id" ON "responses" ("question_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "responses" ("id","created_at","idea_id","notes","question_id","score","updated_at")
+                     SELECT "id","created_at","idea_id","notes","question_id","score","updated_at" FROM "aresponses"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aresponses"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260113200651)[0m
+  [1m[35m (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20260113200644),
+(20260113200552),
+(20260113200533);[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-01-13 20:10:13.299438', '2026-01-13 20:10:13.299439') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '131c6dc42193bcdfd669d1d98ffd6f081a324639', '2026-01-13 20:10:13.299847', '2026-01-13 20:10:13.299848') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started POST "/auth/register" for 127.0.0.1 at 2026-01-13 12:10:13 -0800
+Processing by AuthController#register as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:13.437789"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:13.437789"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 46ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 25.3ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started POST "/auth/register" for 127.0.0.1 at 2026-01-13 12:10:13 -0800
+Processing by AuthController#register as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 6ms (Views: 0.0ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.1ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started GET "/auth/me" for 127.0.0.1 at 2026-01-13 12:10:13 -0800
+Processing by AuthController#me as HTML
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started POST "/auth/register" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by AuthController#register as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.108847"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.108847"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 12ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.4ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started POST "/auth/register" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by AuthController#register as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (2.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 13ms (Views: 0.1ms | ActiveRecord: 2.4ms (1 query, 0 cached) | GC: 9.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.145983"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.145983"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/auth/login" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by AuthController#login as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.150924"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.150924"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/auth/login" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by AuthController#login as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.154838"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.154838"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/auth/me" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by AuthController#me as HTML
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started GET "/auth/me" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by AuthController#me as HTML
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.164707"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.164707"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.172213"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 1"], ["updated_at", "2026-01-13 20:10:30.172213"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.172846"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 2"], ["updated_at", "2026-01-13 20:10:30.172846"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.173229"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 3"], ["updated_at", "2026-01-13 20:10:30.173229"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.174992"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.174992"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.175290"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 4"], ["updated_at", "2026-01-13 20:10:30.175290"], ["user_id", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#index as HTML
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.180207"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.180207"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#create as HTML
+  Parameters: {"title"=>"My Idea", "description"=>"Great description"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.183860"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.183860"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#create as HTML
+  Parameters: {"title"=>""}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.3ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "problem"], ["created_at", "2026-01-13 20:10:30.187633"], ["text", "Question 1: How does this work?"], ["updated_at", "2026-01-13 20:10:30.187633"], ["weight", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.189840"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.189840"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.190381"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 5"], ["updated_at", "2026-01-13 20:10:30.190381"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.1ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.193795"], ["idea_id", 1], ["notes", "Some notes about this response"], ["question_id", 1], ["score", 4], ["updated_at", "2026-01-13 20:10:30.193795"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas/1" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#show as HTML
+  Parameters: {"id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.197960"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.197960"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.198544"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 6"], ["updated_at", "2026-01-13 20:10:30.198544"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.200750"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.200750"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas/1" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#show as HTML
+  Parameters: {"id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.204534"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.204534"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.205046"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 7"], ["updated_at", "2026-01-13 20:10:30.205046"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PUT "/ideas/1" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#update as HTML
+  Parameters: {"title"=>"Updated Title", "id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.207978"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.207978"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.208345"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 8"], ["updated_at", "2026-01-13 20:10:30.208345"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mIdea Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ideas"[0m
+Started DELETE "/ideas/1" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#destroy as HTML
+  Parameters: {"id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mIdea Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ideas"[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:10:30.212110"], ["text", "Question 2: How does this work?"], ["updated_at", "2026-01-13 20:10:30.212110"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.213878"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.213878"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.214277"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 9"], ["updated_at", "2026-01-13 20:10:30.214277"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.214961"], ["idea_id", 1], ["notes", "Some notes about this response"], ["question_id", 1], ["score", 4], ["updated_at", "2026-01-13 20:10:30.214961"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas/1/pdf" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by IdeasController#pdf as HTML
+  Parameters: {"id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:10:30.216520"], ["text", "Question 3: How does this work?"], ["updated_at", "2026-01-13 20:10:30.216520"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.218380"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.218380"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.219020"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 10"], ["updated_at", "2026-01-13 20:10:30.219020"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas/1/responses" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by ResponsesController#create as HTML
+  Parameters: {"question_id"=>"1", "score"=>"4", "notes"=>"Good answer", "idea_id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:10:30.222146"], ["text", "Question 4: How does this work?"], ["updated_at", "2026-01-13 20:10:30.222146"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.224152"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.224152"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.224610"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 11"], ["updated_at", "2026-01-13 20:10:30.224610"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.225343"], ["idea_id", 1], ["notes", "Some notes about this response"], ["question_id", 1], ["score", 1], ["updated_at", "2026-01-13 20:10:30.225343"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas/1/responses" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by ResponsesController#create as HTML
+  Parameters: {"question_id"=>"1", "score"=>"3", "idea_id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:10:30.227367"], ["text", "Question 5: How does this work?"], ["updated_at", "2026-01-13 20:10:30.227367"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:10:30.228008"], ["text", "Question 6: How does this work?"], ["updated_at", "2026-01-13 20:10:30.228008"], ["weight", 3]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "solution"], ["created_at", "2026-01-13 20:10:30.228595"], ["text", "Question 7: How does this work?"], ["updated_at", "2026-01-13 20:10:30.228595"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:10:30.229156"], ["text", "Question 8: How does this work?"], ["updated_at", "2026-01-13 20:10:30.229156"], ["weight", 3]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.231187"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:10:30.231187"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:10:30.231823"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 12"], ["updated_at", "2026-01-13 20:10:30.231823"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas/1/responses/bulk" for 127.0.0.1 at 2026-01-13 12:10:30 -0800
+Processing by ResponsesController#bulk_create as HTML
+  Parameters: {"responses"=>[{"question_id"=>"2", "score"=>"4"}, {"question_id"=>"3", "score"=>"4"}, {"question_id"=>"4", "score"=>"4"}], "idea_id"=>"1"}
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started POST "/auth/register" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by AuthController#register as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.9ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.238421"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.238421"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 18ms (Views: 1.6ms | ActiveRecord: 1.3ms (2 queries, 0 cached) | GC: 4.1ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started POST "/auth/register" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by AuthController#register as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "password_confirmation"=>"[FILTERED]"}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 11ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 6.9ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.274771"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.274771"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/auth/login" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by AuthController#login as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]"}
+  [1m[36mUser Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.0ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.280234"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.280234"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/auth/login" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by AuthController#login as HTML
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.284231"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.284231"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/auth/me" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by AuthController#me as HTML
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 200 OK in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+Started GET "/auth/me" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by AuthController#me as HTML
+Filter chain halted as :authenticate_request rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.288240"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.288240"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.292672"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 1"], ["updated_at", "2026-01-13 20:13:20.292672"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.3ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.293298"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 2"], ["updated_at", "2026-01-13 20:13:20.293298"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.293884"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 3"], ["updated_at", "2026-01-13 20:13:20.293884"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.296121"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.296121"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.296510"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 4"], ["updated_at", "2026-01-13 20:13:20.296510"], ["user_id", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#index as HTML
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.3ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? ORDER BY "ideas"."created_at" DESC[0m  [["user_id", 1]]
+  [1m[36mResponse Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 3], ["LIMIT", 1]]
+  [1m[36mQuestion Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 3]]
+  [1m[36mQuestion Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 2], ["LIMIT", 1]]
+  [1m[36mCACHE Question Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 2]]
+  [1m[36mCACHE Question Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mCACHE Question Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mCACHE Question Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+Completed 200 OK in 11ms (Views: 0.1ms | ActiveRecord: 1.1ms (14 queries, 4 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.311287"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.311287"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#create as HTML
+  Parameters: {"title"=>"My Idea", "description"=>"Great description"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.2ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.313136"], ["description", "Great description"], ["title", "My Idea"], ["updated_at", "2026-01-13 20:13:20.313136"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mQuestion Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+Completed 201 Created in 3ms (Views: 0.1ms | ActiveRecord: 0.5ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.317680"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.317680"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#create as HTML
+  Parameters: {"title"=>""}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 422 Unprocessable Content in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:13:20.322157"], ["text", "Question 1: How does this work?"], ["updated_at", "2026-01-13 20:13:20.322157"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.324050"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.324050"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.324472"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 5"], ["updated_at", "2026-01-13 20:13:20.324472"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.326589"], ["idea_id", 1], ["notes", "Some notes about this response"], ["question_id", 1], ["score", 4], ["updated_at", "2026-01-13 20:13:20.326589"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas/1" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.1ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ? LIMIT ?[0m  [["idea_id", 1], ["category", "market"], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "market"]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "market"]]
+  [1m[36mResponse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+  [1m[36mResponse Load (0.0ms)[0m  [1m[34mSELECT "responses".* FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ?[0m  [["id", 1]]
+Completed 200 OK in 11ms (Views: 0.1ms | ActiveRecord: 0.4ms (13 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.341205"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.341205"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.341722"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 6"], ["updated_at", "2026-01-13 20:13:20.341722"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.343428"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.343428"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas/1" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 2], ["id", 1], ["LIMIT", 1]]
+Filter chain halted as :set_idea rendered or redirected
+Completed 404 Not Found in 1ms (Views: 0.0ms | ActiveRecord: 0.0ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.347156"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.347156"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.347692"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 7"], ["updated_at", "2026-01-13 20:13:20.347692"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PUT "/ideas/1" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#update as HTML
+  Parameters: {"title"=>"Updated Title", "id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+[31mUnpermitted parameter: :id. Context: { controller: IdeasController, action: update, request: #<ActionDispatch::Request:0x000000011433eba8>, params: {"title"=>"Updated Title", "controller"=>"ideas", "action"=>"update", "id"=>"1"} }[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Update (0.1ms)[0m  [1m[33mUPDATE "ideas" SET "title" = ?, "updated_at" = ? WHERE "ideas"."id" = ?[0m  [["title", "Updated Title"], ["updated_at", "2026-01-13 20:13:20.349170"], ["id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mQuestion Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+Completed 200 OK in 2ms (Views: 0.0ms | ActiveRecord: 0.2ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.352209"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.352209"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.352743"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 8"], ["updated_at", "2026-01-13 20:13:20.352743"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mIdea Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ideas"[0m
+Started DELETE "/ideas/1" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#destroy as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Load (0.1ms)[0m  [1m[34mSELECT "responses".* FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mIdea Destroy (0.0ms)[0m  [1m[31mDELETE FROM "ideas" WHERE "ideas"."id" = ?[0m  [["id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 204 No Content in 1ms (ActiveRecord: 0.2ms (4 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mIdea Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ideas"[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:13:20.357460"], ["text", "Question 2: How does this work?"], ["updated_at", "2026-01-13 20:13:20.357460"], ["weight", 3]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.359420"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.359420"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.359940"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 9"], ["updated_at", "2026-01-13 20:13:20.359940"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.360582"], ["idea_id", 1], ["notes", "Some notes about this response"], ["question_id", 1], ["score", 4], ["updated_at", "2026-01-13 20:13:20.360582"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/ideas/1/pdf" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by IdeasController#pdf as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ? LIMIT ?[0m  [["idea_id", 1], ["category", "market"], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "market"]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "market"]]
+  [1m[36mResponse Load (0.0ms)[0m  [1m[34mSELECT "responses".* FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Load (0.0ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ?[0m  [["id", 1]]
+Sent data idea-9-validation.pdf (0.3ms)
+Completed 200 OK in 598ms (Views: 0.1ms | ActiveRecord: 0.3ms (11 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.2ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:13:20.963893"], ["text", "Question 3: How does this work?"], ["updated_at", "2026-01-13 20:13:20.963893"], ["weight", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.966048"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.966048"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.966615"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 10"], ["updated_at", "2026-01-13 20:13:20.966615"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas/1/responses" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by ResponsesController#create as HTML
+  Parameters: {"question_id"=>"1", "score"=>"4", "notes"=>"Good answer", "idea_id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+[31mUnpermitted parameter: :idea_id. Context: { controller: ResponsesController, action: create, request: #<ActionDispatch::Request:0x0000000114bfe2e8>, params: {"question_id"=>"1", "score"=>"4", "notes"=>"Good answer", "controller"=>"responses", "action"=>"create", "idea_id"=>"1"} }[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.970091"], ["idea_id", 1], ["notes", "Good answer"], ["question_id", 1], ["score", 4], ["updated_at", "2026-01-13 20:13:20.970091"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 2ms (Views: 0.1ms | ActiveRecord: 0.2ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:13:20.971340"], ["text", "Question 4: How does this work?"], ["updated_at", "2026-01-13 20:13:20.971340"], ["weight", 3]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.973568"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.973568"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.974191"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 11"], ["updated_at", "2026-01-13 20:13:20.974191"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mResponse Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.974995"], ["idea_id", 1], ["notes", "Some notes about this response"], ["question_id", 1], ["score", 2], ["updated_at", "2026-01-13 20:13:20.974995"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas/1/responses" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by ResponsesController#create as HTML
+  Parameters: {"question_id"=>"1", "score"=>"3", "idea_id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+[31mUnpermitted parameter: :idea_id. Context: { controller: ResponsesController, action: create, request: #<ActionDispatch::Request:0x0000000114bf41a8>, params: {"question_id"=>"1", "score"=>"3", "controller"=>"responses", "action"=>"create", "idea_id"=>"1"} }[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 1], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 2ms (Views: 0.0ms | ActiveRecord: 0.2ms (4 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:13:20.978786"], ["text", "Question 5: How does this work?"], ["updated_at", "2026-01-13 20:13:20.978786"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "business"], ["created_at", "2026-01-13 20:13:20.979372"], ["text", "Question 6: How does this work?"], ["updated_at", "2026-01-13 20:13:20.979372"], ["weight", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "market"], ["created_at", "2026-01-13 20:13:20.979711"], ["text", "Question 7: How does this work?"], ["updated_at", "2026-01-13 20:13:20.979711"], ["weight", 2]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Create (0.1ms)[0m  [1m[32mINSERT INTO "questions" ("category", "created_at", "text", "updated_at", "weight") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["category", "business"], ["created_at", "2026-01-13 20:13:20.980090"], ["text", "Question 8: How does this work?"], ["updated_at", "2026-01-13 20:13:20.980090"], ["weight", 3]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "password_digest", "updated_at") VALUES (?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.981938"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["updated_at", "2026-01-13 20:13:20.981938"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mIdea Create (0.1ms)[0m  [1m[32mINSERT INTO "ideas" ("created_at", "description", "title", "updated_at", "user_id") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.982849"], ["description", "A great business idea that solves a real problem"], ["title", "Idea 12"], ["updated_at", "2026-01-13 20:13:20.982849"], ["user_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/ideas/1/responses/bulk" for 127.0.0.1 at 2026-01-13 12:13:20 -0800
+Processing by ResponsesController#bulk_create as HTML
+  Parameters: {"responses"=>[{"question_id"=>"2", "score"=>"4"}, {"question_id"=>"3", "score"=>"4"}, {"question_id"=>"4", "score"=>"4"}], "idea_id"=>"1"}
+  [1m[36mUser Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."user_id" = ? AND "ideas"."id" = ? LIMIT ?[0m  [["user_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ? LIMIT ?[0m  [["id", 2], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 2], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.1ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.985818"], ["idea_id", 1], ["notes", nil], ["question_id", 2], ["score", 4], ["updated_at", "2026-01-13 20:13:20.985818"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ? LIMIT ?[0m  [["id", 3], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 3], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.986770"], ["idea_id", 1], ["notes", nil], ["question_id", 3], ["score", 4], ["updated_at", "2026-01-13 20:13:20.986770"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mQuestion Load (0.1ms)[0m  [1m[34mSELECT "questions".* FROM "questions" WHERE "questions"."id" = ? LIMIT ?[0m  [["id", 4], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."question_id" = ? AND "responses"."idea_id" = ? LIMIT ?[0m  [["question_id", 4], ["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Create (0.0ms)[0m  [1m[32mINSERT INTO "responses" ("created_at", "idea_id", "notes", "question_id", "score", "updated_at") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-13 20:13:20.987745"], ["idea_id", 1], ["notes", nil], ["question_id", 4], ["score", 4], ["updated_at", "2026-01-13 20:13:20.987745"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mIdea Load (0.0ms)[0m  [1m[34mSELECT "ideas".* FROM "ideas" WHERE "ideas"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" WHERE "responses"."idea_id" = ? LIMIT ?[0m  [["idea_id", 1], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Pluck (0.0ms)[0m  [1m[34mSELECT "questions"."category" FROM "questions"[0m
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ? LIMIT ?[0m  [["idea_id", 1], ["category", "market"], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "market"]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "market"]]
+  [1m[36mResponse Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ? LIMIT ?[0m  [["idea_id", 1], ["category", "business"], ["LIMIT", 1]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM(responses.score * questions.weight) FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "business"]]
+  [1m[36mResponse Sum (0.0ms)[0m  [1m[34mSELECT SUM("questions"."weight") FROM "responses" INNER JOIN "questions" ON "questions"."id" = "responses"."question_id" WHERE "responses"."idea_id" = ? AND "questions"."category" = ?[0m  [["idea_id", 1], ["category", "business"]]
+  [1m[36mResponse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "responses" WHERE "responses"."idea_id" = ?[0m  [["idea_id", 1]]
+  [1m[36mQuestion Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "questions"[0m
+Completed 201 Created in 7ms (Views: 0.1ms | ActiveRecord: 1.0ms (24 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
